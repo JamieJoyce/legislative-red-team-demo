@@ -821,7 +821,7 @@ function waitTick(){var w=el("wait");if(!w){clearInterval(WAIT.iv);WAIT.iv=0;ret
 function waitStart(nblocks){WAIT.i=0;WAIT.t0=Date.now();WAIT.est=Math.max(300,Math.min(1200,300+nblocks*4));clearInterval(WAIT.iv);WAIT.iv=setInterval(waitTick,1000);setTimeout(waitTick,30)}
 
 /* ---------- alternative views: step by step, and one-page summary ---------- */
-S.mode=ls("mode")||"walk";S.wstep={};S.word=ls("word")||"sev";S.cues=false;
+S.mode=ls("mode")||"dash";S.wstep={};S.word=ls("word")||"sev";S.cues=false;
 var MODES=[["walk","Step by step"],["brief","One-page summary"],["dash","Full analysis"]];
 function modeSwitch(){return'<div class="modes" role="group" aria-label="How to read it"><span class="ml2">How to read it</span>'+MODES.map(function(x){return'<button type="button" data-act="mode" data-md="'+x[0]+'" aria-pressed="'+(S.mode===x[0])+'">'+x[1]+"</button>"}).join("")+"</div>"}
 /* True when a result was produced without the analysis running. The published site has no model
@@ -968,7 +968,7 @@ document.addEventListener("click",function(ev){
   var a=b.dataset.act,m=cur();
   if(a==="examples"){S.view="home";render();var ex=el("examples");if(ex)ex.scrollIntoView({behavior:RM?"auto":"smooth",block:"start"});return}
   if(a==="tour"){tourStart();return}
-  if(a==="view"){if(M[b.dataset.v]||b.dataset.v==="live"){S.mode=b.dataset.md||"walk";S.wstep[b.dataset.v]=0}S.view=b.dataset.v;S.sel=null;S.tab=b.dataset.t||"overview";S.hard=false;S.mob="text";S.fKind="";S.fFam="";render()}
+  if(a==="view"){if(M[b.dataset.v]||b.dataset.v==="live"){S.mode=b.dataset.md||"dash";S.wstep[b.dataset.v]=0}S.view=b.dataset.v;S.sel=null;S.tab=b.dataset.t||"overview";S.hard=false;S.mob="text";S.fKind="";S.fFam="";render()}
   else if(a==="tab"){S.tab=b.dataset.t;render();var p=document.querySelector(".col.panel");if(p)p.scrollTop=0}
   else if(a==="mob"){S.mob=b.dataset.m;render()}
   else if(a==="sel"){select(b.dataset.f,"card")}
@@ -1035,7 +1035,7 @@ function readAddr(h){
   if(p.length===1&&p[0]==="home")return {view:"home"};
   if(p.length===1&&(p[0]==="analyze"||p[0]==="new"))return {view:"new"};
   if(M[p[0]]||p[0]==="live"){
-    var md=p[1]?addrKey(ADDR_MODE,p[1]):"walk";if(!md)return null;
+    var md=p[1]?addrKey(ADDR_MODE,p[1]):"dash";if(!md)return null;
     var st={view:p[0],mode:md};
     if(md==="dash"){if(p.length>3)return null;st.tab=p[2]?addrKey(ADDR_TAB,p[2]):"overview";if(!st.tab)return null}
     else if(md==="walk"){if(p.length>3)return null;
